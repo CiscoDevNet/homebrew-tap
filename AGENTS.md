@@ -37,8 +37,7 @@ brew test    CiscoDevNet/tap/<name>
 ```
 
 - CI (`.github/workflows/tests.yml`) runs `brew test-bot` on macOS and Ubuntu for every PR.
-- On Homebrew 6.0+, set `HOMEBREW_NO_REQUIRE_TAP_TRUST=1` when driving the local tap in
-  non-interactive contexts.
+- Trust the local tap once before driving it with `brew`: `brew trust --tap ciscodevnet/tap`.
 
 ## PR instructions
 
