@@ -30,6 +30,7 @@ jobs:
           key: ${{ matrix.os }}-rubygems-${{ steps.setup.outputs.gems-hash }}
           restore-keys: ${{ matrix.os }}-rubygems-
 
+      - run: brew trust --tap ciscodevnet/tap
       - run: brew test-bot --only-cleanup-before
       - run: brew test-bot --only-setup
       - run: brew test-bot --only-tap-syntax
