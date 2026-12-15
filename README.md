@@ -51,14 +51,14 @@ Add `Formula/<name>.rb` using `Language::Python::Virtualenv` and
 `url`, `sha256`, `license`, and `depends_on "python@3.12"`. Use this skeleton as
 a starting point:
 
-```ruby
+```text
 class Example < Formula
   include Language::Python::Virtualenv
 
   desc "One-line description of the tool"
   homepage "https://github.com/CiscoDevNet/<repo>"
   url "https://files.pythonhosted.org/packages/.../<name>-<version>.tar.gz"
-  sha256 "<sdist sha256>"
+  sha256 "0000000000000000000000000000000000000000000000000000000000000000"
   license "Apache-2.0"
 
   depends_on "python@3.12"

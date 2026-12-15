@@ -16,11 +16,8 @@ jobs:
   test-bot:
     strategy:
       matrix:
-        os: [macos-14, ubuntu-latest]
+        os: [macos-latest, ubuntu-latest]
     runs-on: ${{ matrix.os }}
-    env:
-      # Homebrew 6.0 tap-trust workaround for CI (deprecated; revisit if removed upstream).
-      HOMEBREW_NO_REQUIRE_TAP_TRUST: "1"
     steps:
       - name: Set up Homebrew
         id: setup
@@ -33,6 +30,7 @@ jobs:
           key: ${{ matrix.os }}-rubygems-${{ steps.setup.outputs.gems-hash }}
           restore-keys: ${{ matrix.os }}-rubygems-
 
+      - run: brew trust --tap ciscodevnet/tap
       - run: brew test-bot --only-cleanup-before
       - run: brew test-bot --only-setup
       - run: brew test-bot --only-tap-syntax
