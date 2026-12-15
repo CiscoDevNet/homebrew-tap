@@ -18,9 +18,6 @@ jobs:
       matrix:
         os: [macos-14, ubuntu-latest]
     runs-on: ${{ matrix.os }}
-    env:
-      # Homebrew 6.0 tap-trust workaround for CI (deprecated; revisit if removed upstream).
-      HOMEBREW_NO_REQUIRE_TAP_TRUST: "1"
     steps:
       - name: Set up Homebrew
         id: setup
