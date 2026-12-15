@@ -51,7 +51,7 @@ Add `Formula/<name>.rb` using `Language::Python::Virtualenv` and
 `url`, `sha256`, `license`, and `depends_on "python@3.12"`. Use this skeleton as
 a starting point:
 
-```ruby
+```text
 class Example < Formula
   include Language::Python::Virtualenv
 
